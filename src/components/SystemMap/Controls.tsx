@@ -56,6 +56,13 @@ export default function Controls() {
         display: "flex",
         flexDirection: "column",
         gap: "6px",
+        background: "rgba(255,255,255,0.03)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+        border: "1px solid rgba(255,255,255,0.08)",
+        borderRadius: "12px",
+        padding: "8px",
+        boxShadow: "inset 0 0 20px rgba(255,255,255,0.02), 0 8px 32px rgba(0,0,0,0.4)",
       }}
     >
       {/* Zoom level indicator */}
@@ -100,23 +107,22 @@ function ControlBtn({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "rgba(13,14,23,0.92)",
-        border: "1px solid rgba(255,255,255,0.07)",
-        borderRadius: "4px",
+        background: "rgba(255,255,255,0.02)",
+        border: "1px solid transparent",
+        borderRadius: "8px",
         color: "rgba(255,255,255,0.45)",
         cursor: "pointer",
-        backdropFilter: "blur(8px)",
         transition: "all 0.2s ease",
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.color = "#00E5FF";
         e.currentTarget.style.borderColor = "rgba(0,229,255,0.3)";
-        e.currentTarget.style.background = "rgba(0,229,255,0.05)";
+        e.currentTarget.style.background = "rgba(0,229,255,0.08)";
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.color = "rgba(255,255,255,0.45)";
-        e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
-        e.currentTarget.style.background = "rgba(13,14,23,0.92)";
+        e.currentTarget.style.borderColor = "transparent";
+        e.currentTarget.style.background = "rgba(255,255,255,0.02)";
       }}
     >
       {icon}

@@ -3,7 +3,7 @@
 import { ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMapStore } from "@/store/mapStore";
-import { X, Layers, Cpu, Zap, TrendingUp, AlertTriangle, User, Terminal, Link as LinkIcon, ExternalLink, Target } from "lucide-react";
+import { X, Layers, Cpu, Zap, TrendingUp, AlertTriangle, User, Terminal, Link as LinkIcon, ExternalLink, Target, Github, Globe } from "lucide-react";
 
 export default function NodePanel() {
   const { selectedNode, isPanelOpen, setPanelOpen, setSelectedNode, setRelatedNodeIds } = useMapStore();
@@ -216,6 +216,91 @@ function ProjectContent({ node, levelLabel, statusColor }: { node: any; levelLab
             {node.panel.impact}
           </p>
         </Section>
+
+        {node.links && (Object.keys(node.links).length > 0) && (
+          <Section icon={<LinkIcon size={13} />} color="#7A5CFF" label="PROJECT LINKS">
+            <div className="flex flex-col gap-2.5 mt-1">
+              {node.links.demo && (
+                <a
+                  href={node.links.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between"
+                  style={{
+                    padding: "12px 16px",
+                    background: "linear-gradient(90deg, rgba(0,229,255,0.06) 0%, rgba(0,229,255,0.01) 100%)",
+                    border: "1px solid rgba(0,229,255,0.15)",
+                    borderRadius: "8px",
+                    textDecoration: "none",
+                    transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "linear-gradient(90deg, rgba(0,229,255,0.1) 0%, rgba(0,229,255,0.02) 100%)";
+                    e.currentTarget.style.borderColor = "rgba(0,229,255,0.3)";
+                    e.currentTarget.style.transform = "translateY(-1px)";
+                    e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,229,255,0.05)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "linear-gradient(90deg, rgba(0,229,255,0.06) 0%, rgba(0,229,255,0.01) 100%)";
+                    e.currentTarget.style.borderColor = "rgba(0,229,255,0.15)";
+                    e.currentTarget.style.transform = "translateY(0)";
+                    e.currentTarget.style.boxShadow = "none";
+                  }}
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div style={{ background: "rgba(0,229,255,0.12)", padding: "8px", borderRadius: "6px" }}>
+                      <Globe size={16} color="#00E5FF" />
+                    </div>
+                    <div>
+                      <div style={{ color: "#FFFFFF", fontSize: "13.5px", fontWeight: 500, lineHeight: 1 }}>Live Demo</div>
+                      <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "11.5px", marginTop: "5px" }}>View the project in action</div>
+                    </div>
+                  </div>
+                  <ExternalLink size={14} color="#00E5FF" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                </a>
+              )}
+              {node.links.github && (
+                <a
+                  href={node.links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between"
+                  style={{
+                    padding: "12px 16px",
+                    background: "rgba(255,255,255,0.02)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    borderRadius: "8px",
+                    textDecoration: "none",
+                    transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = "rgba(255,255,255,0.05)";
+                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)";
+                    e.currentTarget.style.transform = "translateY(-1px)";
+                    e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.2)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "rgba(255,255,255,0.02)";
+                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
+                    e.currentTarget.style.transform = "translateY(0)";
+                    e.currentTarget.style.boxShadow = "none";
+                  }}
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div style={{ background: "rgba(255,255,255,0.06)", padding: "8px", borderRadius: "6px" }}>
+                      <Github size={16} color="rgba(255,255,255,0.9)" />
+                    </div>
+                    <div>
+                      <div style={{ color: "#FFFFFF", fontSize: "13.5px", fontWeight: 500, lineHeight: 1 }}>Source Code</div>
+                      <div style={{ color: "rgba(255,255,255,0.45)", fontSize: "11.5px", marginTop: "5px" }}>View repository on GitHub</div>
+                    </div>
+                  </div>
+                  <ExternalLink size={14} color="rgba(255,255,255,0.5)" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                </a>
+              )}
+            </div>
+          </Section>
+        )}
 
         {/* Node ID footer */}
         <div

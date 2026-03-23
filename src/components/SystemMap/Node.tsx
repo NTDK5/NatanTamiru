@@ -274,7 +274,7 @@ export default function Node({ node, scale }: NodeProps) {
           >
             {hoverLabelText}
           </text>
-          
+
           {/* Status Badge (Level 1) */}
           {node.level === 1 && !isCore && node.status && (
             <g

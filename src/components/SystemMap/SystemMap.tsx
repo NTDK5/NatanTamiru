@@ -52,7 +52,7 @@ export default function SystemMap() {
     const defaultX = dimensions.w / 2 - 820 * 0.75;
     const defaultY = dimensions.h / 2 - 450 * 0.75;
     setViewport({ x: defaultX, y: defaultY, scale: 0.75 });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── Inertia loop ──────────────────────────────────────────────
@@ -281,7 +281,7 @@ export default function SystemMap() {
 
       {/* HUD: Node Panel */}
       <NodePanel />
-      
+
       {/* HUD: Hover Data Tooltip */}
       <Tooltip />
 

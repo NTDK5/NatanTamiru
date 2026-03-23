@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { SystemEdge, NODE_MAP } from "@/data/systemMapData";
+import { SystemEdge, NODE_MAP, CATEGORY_COLORS } from "@/data/systemMapData";
 import { useMapStore } from "@/store/mapStore";
 
 interface EdgeProps {
@@ -19,26 +19,36 @@ export default function Edge({ edge }: EdgeProps) {
     relatedNodeIds.has(edge.from) && relatedNodeIds.has(edge.to);
   const isHovered =
     hoveredNodeId === edge.from || hoveredNodeId === edge.to;
+  const isSelected =
+    selectedNode?.id === edge.from || selectedNode?.id === edge.to;
   const hasSelection = selectedNode !== null;
 
   const opacity = useMemo(() => {
-    let baseIdle = edge.type === "primary" ? 0.35 : 0.18;
-    let baseHover = 0.85;
-    
-    if (edge.strength === "strong") { baseIdle = 0.5; baseHover = 1; }
-    if (edge.strength === "weak") { baseIdle = 0.1; baseHover = 0.4; }
+    let baseIdle = edge.type === "primary" ? 0.22 : 0.12;
+    let baseHover = 0.78;
+    let baseFocus = 1.0;
+
+    if (edge.strength === "strong") { baseIdle = 0.32; baseHover = 0.88; baseFocus = 1.0; }
+    if (edge.strength === "weak") { baseIdle = 0.08; baseHover = 0.5; baseFocus = 0.8; }
 
     if (!hasSelection && !hoveredNodeId) return baseIdle;
+    if (isSelected) return baseFocus;
     if (isRelated || isHovered) return baseHover;
-    return 0.04;
-  }, [hasSelection, hoveredNodeId, isRelated, isHovered, edge.type, edge.strength]);
+    return 0.03;
+  }, [hasSelection, hoveredNodeId, isRelated, isHovered, isSelected, edge.type, edge.strength]);
 
-  const strokeColor = useMemo(() => {
-    if (isRelated || isHovered) return edge.type === "primary" ? "#00E5FF" : "#7A5CFF";
-    return edge.type === "primary" ? "#00E5FF" : "#7A5CFF";
-  }, [isRelated, isHovered, edge.type]);
+  const getBaseColorForNode = (node: typeof fromNode) => {
+    if (node.category) return CATEGORY_COLORS[node.category];
+    if (node.level === 1 || node.type === "core") return "#7A5CFF"; // Purple for Core
+    if (node.level === 2) return "#00E5FF"; // Cyan for Subsystems
+    return "#555577"; // Grey for Engineering Nodes
+  };
 
-  // Control points for curved bezier
+  const fromColor = getBaseColorForNode(fromNode);
+  const toColor = getBaseColorForNode(toNode);
+  const strokeColor = toColor;
+
+  // Quadratic bezier control points
   const dx = toNode.x - fromNode.x;
   const dy = toNode.y - fromNode.y;
   const mx = fromNode.x + dx * 0.5;
@@ -53,34 +63,72 @@ export default function Edge({ edge }: EdgeProps) {
     let base = edge.type === "primary" ? 1.5 : 1;
     if (edge.strength === "strong") base += 0.8;
     if (edge.strength === "weak") base -= 0.5;
-    return base;
-  }, [edge.strength, edge.type]);
+    if (isSelected) base += 1.0;
+    else if (isHovered || isRelated) base += 0.5;
+    return Math.max(0.3, base);
+  }, [edge.strength, edge.type, isSelected, isHovered, isRelated]);
 
   const isCoreEdge = edge.from === "core-natan" && selectedNode?.id === "core-natan";
   const strokeDash = edge.type === "secondary" ? "4 6" : isCoreEdge ? "8 12" : undefined;
 
+  // Unique gradient id per edge
+  const gradId = `eg-${edge.id}`;
+
+  // Gradient orientation in SVG userSpaceOnUse
+  const gradientOpacityStart = isSelected ? 0.9 : (isRelated || isHovered) ? 0.7 : 0.5;
+  const gradientOpacityMid = isSelected ? 0.55 : (isRelated || isHovered) ? 0.35 : 0.2;
+
   return (
-    <g style={{ opacity, transition: "opacity 0.4s ease" }}>
-      {/* Glow layer */}
-      {(isRelated || isHovered) && (
-        <path
-          d={d}
-          stroke={strokeColor}
-          strokeWidth={strokeWidth * 4}
-          fill="none"
-          style={{ opacity: 0.15, filter: "blur(3px)" }}
-        />
-      )}
-      {/* Main edge */}
+    <g style={{ opacity, transition: "opacity 0.35s ease" }}>
+      <defs>
+        <linearGradient
+          id={gradId}
+          gradientUnits="userSpaceOnUse"
+          x1={fromNode.x}
+          y1={fromNode.y}
+          x2={toNode.x}
+          y2={toNode.y}
+        >
+          <stop offset="0%" stopColor={fromColor} stopOpacity={gradientOpacityStart} />
+          <stop offset="50%" stopColor={toColor} stopOpacity={gradientOpacityMid} />
+          <stop offset="100%" stopColor={toColor} stopOpacity={gradientOpacityStart} />
+        </linearGradient>
+      </defs>
+
+      {/* Wide ambient glow — always present at low opacity */}
       <path
         d={d}
         stroke={strokeColor}
+        strokeWidth={strokeWidth * 5}
+        fill="none"
+        style={{
+          opacity: isSelected ? 0.1 : (isRelated || isHovered) ? 0.08 : 0.03,
+          filter: "blur(5px)",
+          transition: "opacity 0.35s ease",
+        }}
+      />
+
+      {/* Focused glow layer (hover / selected) */}
+      {(isRelated || isHovered || isSelected) && (
+        <path
+          d={d}
+          stroke={strokeColor}
+          strokeWidth={strokeWidth * 3}
+          fill="none"
+          style={{ opacity: 0.2, filter: "blur(2.5px)" }}
+        />
+      )}
+
+      {/* Main gradient edge */}
+      <path
+        d={d}
+        stroke={`url(#${gradId})`}
         strokeWidth={strokeWidth}
         fill="none"
         strokeDasharray={strokeDash}
         strokeLinecap="round"
+        style={{ transition: "stroke-width 0.25s ease" }}
       >
-        {/* Subtle pulse animation */}
         {strokeDash && (
           <animate
             attributeName="stroke-dashoffset"
@@ -90,6 +138,24 @@ export default function Edge({ edge }: EdgeProps) {
           />
         )}
       </path>
+
+      {/* Selected: pulsing glow shimmer on top */}
+      {isSelected && (
+        <path
+          d={d}
+          stroke={strokeColor}
+          strokeWidth={strokeWidth + 0.5}
+          fill="none"
+          strokeLinecap="round"
+        >
+          <animate
+            attributeName="stroke-opacity"
+            values="0.4;1;0.4"
+            dur="2s"
+            repeatCount="indefinite"
+          />
+        </path>
+      )}
     </g>
   );
 }

@@ -1,16 +1,9 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ALL_NODES, SystemNode } from "@/data/systemMapData";
+import { ALL_NODES, SystemNode, CATEGORY_COLORS } from "@/data/systemMapData";
 import { useMapStore } from "@/store/mapStore";
 import { useMemo } from "react";
-
-const CATEGORY_COLORS = {
-  problems: "#F59E0B", // Amber
-  challenges: "#00E5FF", // Cyan
-  decisions: "#7A5CFF", // Purple
-  edge_cases: "#EF4444", // Red
-};
 
 export default function DepthNodes() {
   const { viewport, selectedNode } = useMapStore();
@@ -66,7 +59,7 @@ function RadialCluster({ node }: { node: SystemNode }) {
         // Base it off where the node is relative to the center (approx 820, 450)
         let angleToCenter = Math.atan2(node.y - 450, node.x - 820);
         if (isNaN(angleToCenter)) angleToCenter = 0;
-        
+
         const spreadAngle = Math.PI * 1.4; // 250 degree fan
         const startAngle = angleToCenter - spreadAngle / 2;
         const offset = total > 1 ? i / (total - 1) : 0.5;

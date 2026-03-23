@@ -5,6 +5,14 @@
 export type NodeLevel = 1 | 2 | 3;
 
 export type NodeStatus = "active" | "archived" | "wip" | "stable" | "experimental" | "prototype";
+export type NodeCategory = "problems" | "challenges" | "decisions" | "edge_cases";
+
+export const CATEGORY_COLORS: Record<NodeCategory, string> = {
+  problems: "#F59E0B",   // Amber
+  challenges: "#00E5FF", // Cyan
+  decisions: "#7A5CFF",  // Purple
+  edge_cases: "#EF4444", // Red
+};
 
 export interface SystemNode {
   id: string;
@@ -15,6 +23,7 @@ export interface SystemNode {
   x: number;
   y: number;
   status: NodeStatus;
+  category?: NodeCategory;
   insight?: string;
   depthLevel?: 1 | 2 | 3;
   depth?: {
@@ -31,6 +40,10 @@ export interface SystemNode {
     solution: string;
     decisions: string[];
     impact: string;
+  };
+  links?: {
+    github?: string;
+    demo?: string;
   };
   identity?: {
     subtitle: string;
@@ -63,6 +76,9 @@ const L1_NODES: SystemNode[] = [
     y: 300,
     status: "active",
     tech: ["Next.js", "Node.js", "PostgreSQL", "Stripe"],
+    links: {
+      demo: "https://dorzetours.com",
+    },
     panel: {
       title: "Dorze Tours Platform",
       problem:
@@ -93,6 +109,10 @@ const L1_NODES: SystemNode[] = [
     y: 300,
     status: "active",
     tech: ["React Native", "Expo", "Firebase", "Google Maps"],
+    links: {
+      github: "https://github.com/NTDK5/vibespot-native",
+      demo: "https://vibespot.app",
+    },
     panel: {
       title: "VibeSpot Mobile App",
       problem:
@@ -123,6 +143,10 @@ const L1_NODES: SystemNode[] = [
     y: 620,
     status: "archived",
     tech: ["React", "Python", "File Parsing", "IndexedDB"],
+    links: {
+      github: "https://github.com/NTDK5/ig-unfollowers",
+      demo: "https://ig-unfollowers.demo.com",
+    },
     panel: {
       title: "Instagram Unfollowers Analyzer",
       problem:
@@ -154,6 +178,10 @@ const L1_NODES: SystemNode[] = [
     y: 750,
     status: "active",
     tech: ["React", "WebSocket", "Node.js"],
+    links: {
+      github: "https://github.com/NTDK5/crypto_trading_app_backend",
+      demo: "https://crypto-trading-app-h65r.onrender.com",
+    },
     panel: {
       title: "Crypto Trading App",
       problem: "Need a clear, real-time interface for market price data and simple trading without the clutter of traditional exchanges.",
@@ -180,6 +208,10 @@ const L1_NODES: SystemNode[] = [
     y: 750,
     status: "active",
     tech: ["Next.js", "Vercel", "Tailwind CSS"],
+    links: {
+      github: "https://github.com/NTDK5/filmnet",
+      demo: "https://filmnet-beta.vercel.app",
+    },
     panel: {
       title: "Filmnet Streaming Platform",
       problem: "Free movie and TV show streaming websites are often filled with intrusive ads and poor UI. Users need a modern, clean streaming experience.",
@@ -206,6 +238,10 @@ const L1_NODES: SystemNode[] = [
     y: 850,
     status: "active",
     tech: ["React", "Netlify", "Framer Motion"],
+    links: {
+      github: "https://github.com/NTDK5/Mickias-Girma",
+      demo: "https://mickias-portfolio.netlify.app",
+    },
     panel: {
       title: "Mickias Girma Art Portfolio",
       problem: "A digital artist needs a way to showcase their high-quality visual art without the platform's UI distracting from the work.",
@@ -665,22 +701,22 @@ const L3_NODES: SystemNode[] = [
 
 const NEW_L2_NODES: SystemNode[] = [
   // Crypto App
-  { id: "crypto-market", label: "Market Data Engine", level: 2, parentId: "crypto-app", x:0, y:0, status: "active", insight: "High-frequency processing", panel: { title: "Market Data Engine", problem: "Handling real-time price updates", challenges: ["Managing API rate limits"], solution: "Websocket streamer", decisions: ["Used WebSockets over polling"], impact: "Sub-millisecond latency" } },
-  { id: "crypto-sim", label: "Trading Simulation", level: 2, parentId: "crypto-app", x:0, y:0, status: "active", insight: "Virtual state management", panel: { title: "Trading Simulation", problem: "Simulating buy/sell logic", challenges: ["Handling edge cases (insufficient balance)"], solution: "Optmistic engine", decisions: ["Syncing virtual wallet state"], impact: "Realistic paper trading" } },
-  { id: "crypto-wallet", label: "Wallet System", level: 2, parentId: "crypto-app", x:0, y:0, status: "active", panel: { title: "Wallet System", problem: "State management", challenges: [], solution: "", decisions: [], impact: "" } },
-  { id: "crypto-ui", label: "UI Dashboard", level: 2, parentId: "crypto-app", x:0, y:0, status: "active", panel: { title: "UI Dashboard", problem: "Complex rendering", challenges: [], solution: "", decisions: [], impact: "" } },
+  { id: "crypto-market", label: "Market Data Engine", level: 2, parentId: "crypto-app", x: 0, y: 0, status: "active", insight: "High-frequency processing", panel: { title: "Market Data Engine", problem: "Handling real-time price updates", challenges: ["Managing API rate limits"], solution: "Websocket streamer", decisions: ["Used WebSockets over polling"], impact: "Sub-millisecond latency" } },
+  { id: "crypto-sim", label: "Trading Simulation", level: 2, parentId: "crypto-app", x: 0, y: 0, status: "active", insight: "Virtual state management", panel: { title: "Trading Simulation", problem: "Simulating buy/sell logic", challenges: ["Handling edge cases (insufficient balance)"], solution: "Optmistic engine", decisions: ["Syncing virtual wallet state"], impact: "Realistic paper trading" } },
+  { id: "crypto-wallet", label: "Wallet System", level: 2, parentId: "crypto-app", x: 0, y: 0, status: "active", panel: { title: "Wallet System", problem: "State management", challenges: [], solution: "", decisions: [], impact: "" } },
+  { id: "crypto-ui", label: "UI Dashboard", level: 2, parentId: "crypto-app", x: 0, y: 0, status: "active", panel: { title: "UI Dashboard", problem: "Complex rendering", challenges: [], solution: "", decisions: [], impact: "" } },
 
   // Filmnet
-  { id: "filmnet-agg", label: "Content Aggregation", level: 2, parentId: "filmnet", x:0, y:0, status: "active", panel: { title: "Content Aggregation", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
-  { id: "filmnet-stream", label: "Video Streaming Handler", level: 2, parentId: "filmnet", x:0, y:0, status: "active", insight: "Core bandwidth logic", panel: { title: "Video Streaming Handler", problem: "Handling buffering states", challenges: ["Adaptive quality management"], solution: "HLS.js implementation", decisions: ["Network failure recovery strategies"], impact: "Continuous playback" } },
-  { id: "filmnet-rec", label: "Recommendation Logic", level: 2, parentId: "filmnet", x:0, y:0, status: "active", insight: "Algorithm processing", panel: { title: "Recommendation Logic", problem: "Filtering irrelevant content", challenges: ["Similar movie matching"], solution: "Tag-based matching", decisions: ["User preference tracking"], impact: "Higher click-through rate" } },
-  { id: "filmnet-ui", label: "UI Player System", level: 2, parentId: "filmnet", x:0, y:0, status: "active", panel: { title: "UI Player System", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
+  { id: "filmnet-agg", label: "Content Aggregation", level: 2, parentId: "filmnet", x: 0, y: 0, status: "active", panel: { title: "Content Aggregation", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
+  { id: "filmnet-stream", label: "Video Streaming Handler", level: 2, parentId: "filmnet", x: 0, y: 0, status: "active", insight: "Core bandwidth logic", panel: { title: "Video Streaming Handler", problem: "Handling buffering states", challenges: ["Adaptive quality management"], solution: "HLS.js implementation", decisions: ["Network failure recovery strategies"], impact: "Continuous playback" } },
+  { id: "filmnet-rec", label: "Recommendation Logic", level: 2, parentId: "filmnet", x: 0, y: 0, status: "active", insight: "Algorithm processing", panel: { title: "Recommendation Logic", problem: "Filtering irrelevant content", challenges: ["Similar movie matching"], solution: "Tag-based matching", decisions: ["User preference tracking"], impact: "Higher click-through rate" } },
+  { id: "filmnet-ui", label: "UI Player System", level: 2, parentId: "filmnet", x: 0, y: 0, status: "active", panel: { title: "UI Player System", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
 
   // Mickias
-  { id: "mickias-cms", label: "Content Management", level: 2, parentId: "mickias-portfolio", x:0, y:0, status: "active", panel: { title: "Content Management", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
-  { id: "mickias-gallery", label: "Gallery Rendering", level: 2, parentId: "mickias-portfolio", x:0, y:0, status: "active", insight: "Frontend optimization", panel: { title: "Gallery Rendering", problem: "Grid layout responsiveness", challenges: ["Image optimization"], solution: "Next.js Image", decisions: ["Lazy loading strategy"], impact: "Fast LCP" } },
-  { id: "mickias-anim", label: "Animation System", level: 2, parentId: "mickias-portfolio", x:0, y:0, status: "active", insight: "Framer Motion core", panel: { title: "Animation System", problem: "Smooth transitions", challenges: ["Performance optimization"], solution: "Framer Motion primitives", decisions: ["Reducing layout shift by absolute positioning components"], impact: "60fps animations" } },
-  { id: "mickias-contact", label: "Contact System", level: 2, parentId: "mickias-portfolio", x:0, y:0, status: "active", panel: { title: "Contact System", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
+  { id: "mickias-cms", label: "Content Management", level: 2, parentId: "mickias-portfolio", x: 0, y: 0, status: "active", panel: { title: "Content Management", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
+  { id: "mickias-gallery", label: "Gallery Rendering", level: 2, parentId: "mickias-portfolio", x: 0, y: 0, status: "active", insight: "Frontend optimization", panel: { title: "Gallery Rendering", problem: "Grid layout responsiveness", challenges: ["Image optimization"], solution: "Next.js Image", decisions: ["Lazy loading strategy"], impact: "Fast LCP" } },
+  { id: "mickias-anim", label: "Animation System", level: 2, parentId: "mickias-portfolio", x: 0, y: 0, status: "active", insight: "Framer Motion core", panel: { title: "Animation System", problem: "Smooth transitions", challenges: ["Performance optimization"], solution: "Framer Motion primitives", decisions: ["Reducing layout shift by absolute positioning components"], impact: "60fps animations" } },
+  { id: "mickias-contact", label: "Contact System", level: 2, parentId: "mickias-portfolio", x: 0, y: 0, status: "active", panel: { title: "Contact System", problem: "", challenges: [], solution: "", decisions: [], impact: "" } },
 ];
 
 // ─────────────────────────────────────────────
@@ -763,10 +799,10 @@ const POPULATED_NODES: SystemNode[] = RAW_NODES.map((node) => {
       n.level === 1
         ? `Primary orchestrator for ${n.label}`
         : n.level === 2
-        ? `Handles state and logic for ${n.label}`
-        : `Deep engineering component: ${n.label}`;
+          ? `Handles state and logic for ${n.label}`
+          : `Deep engineering component: ${n.label}`;
   }
-  
+
   // 3. Status mappings
   if (n.level === 1 && n.status === "active") n.status = "stable";
   if (n.level === 1 && n.status === "wip") n.status = "experimental";
@@ -782,26 +818,26 @@ const POPULATED_NODES: SystemNode[] = RAW_NODES.map((node) => {
   // 5. Setup depth arrays
   if (n.level === 2 && n.type !== "ghost") {
     n.depth = n.depth || { problems: [], challenges: [], decisions: [], edge_cases: [] };
-    
+
     // Fallback population if empty
     if (n.depth.problems.length === 0 && n.panel?.problem) {
       n.depth.problems = [n.panel.problem];
     } else if (n.depth.problems.length === 0) {
       n.depth.problems = [`Scaling ${n.label} logic`, `Handling failures in ${n.label}`];
     }
-    
+
     if (n.depth.challenges.length === 0 && n.panel?.challenges) {
       n.depth.challenges = [...n.panel.challenges];
     } else if (n.depth.challenges.length === 0) {
       n.depth.challenges = [`Preventing race conditions`, `Cache state logic`];
     }
-    
+
     if (n.depth.decisions.length === 0 && n.panel?.decisions) {
       n.depth.decisions = [...n.panel.decisions];
     } else if (n.depth.decisions.length === 0) {
       n.depth.decisions = [`Used aggressive memoization`];
     }
-    
+
     if (n.depth.edge_cases.length === 0) {
       n.depth.edge_cases = [`Network drops mid-operation`];
     }
@@ -814,12 +850,12 @@ const POPULATED_NODES: SystemNode[] = RAW_NODES.map((node) => {
 export const ALL_NODES = (() => {
   const nodes = [...POPULATED_NODES];
   const core = nodes.find(n => n.type === "core")!;
-  core.x = 820; 
+  core.x = 820;
   core.y = 450;
-  
+
   // L1 Spread - large radius
   const l1Nodes = nodes.filter(n => n.level === 1 && n.type !== "core");
-  const l1Radius = 600; 
+  const l1Radius = 600;
   l1Nodes.forEach((n, i) => {
     const angle = (Math.PI * 2 / l1Nodes.length) * i;
     n.x = core.x + Math.cos(angle) * l1Radius;
@@ -832,13 +868,13 @@ export const ALL_NODES = (() => {
   l1Nodes.forEach(l1 => {
     const subs = l2Nodes.filter(n => n.parentId === l1.id);
     if (!subs.length) return;
-    
+
     const angleToCore = Math.atan2(l1.y - core.y, l1.x - core.x);
     // Spread evenly across an outward 180 degree fan
-    const spreadAngle = Math.PI * 1.2; 
+    const spreadAngle = Math.PI * 1.2;
     const startAngle = angleToCore - spreadAngle / 2;
     const angleStep = subs.length > 1 ? spreadAngle / (subs.length - 1) : 0;
-    
+
     subs.forEach((sub, i) => {
       const angle = subs.length === 1 ? angleToCore : startAngle + angleStep * i;
       sub.x = l1.x + Math.cos(angle) * l2Radius;
@@ -855,7 +891,7 @@ export const ALL_NODES = (() => {
     const l1 = l1Nodes.find(n => n.id === l2.parentId);
     const originX = l1 ? l1.x : core.x;
     const originY = l1 ? l1.y : core.y;
-    
+
     const angleToParent = Math.atan2(l2.y - originY, l2.x - originX);
     const spreadAngle = Math.PI;
     const startAngle = angleToParent - spreadAngle / 2;
@@ -876,19 +912,19 @@ export const ALL_NODES = (() => {
         const a = nodes[i];
         const b = nodes[j];
         if (a.type === "core" || b.type === "core") continue;
-        
+
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        
+
         let minSpacing = 60;
         if (a.level === 1 || b.level === 1) minSpacing = 160;
         else if (a.level === 2 && b.level === 2) minSpacing = 120;
-        
+
         if (dist > 0 && dist < minSpacing) {
           const overlap = minSpacing - dist;
           const force = (overlap / dist) * 0.4;
-          
+
           a.x -= dx * force;
           a.y -= dy * force;
           b.x += dx * force;

@@ -35,18 +35,19 @@ export default function Tooltip() {
           left: screenX,
           top: screenY,
           transform: "translate(-50%, -100%)",
-          background: "rgba(13, 14, 23, 0.95)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          padding: "6px 12px",
-          borderRadius: "6px",
-          color: "rgba(255,255,255,0.85)",
+          background: "rgba(255,255,255,0.03)",
+          border: "1px solid rgba(255,255,255,0.08)",
+          padding: "8px 14px",
+          borderRadius: "8px",
+          color: "rgba(255,255,255,0.9)",
           fontSize: "12px",
           fontFamily: "Inter, system-ui, sans-serif",
           pointerEvents: "none",
           zIndex: 100,
           whiteSpace: "nowrap",
-          backdropFilter: "blur(8px)",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.5)"
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          boxShadow: "inset 0 0 20px rgba(255,255,255,0.02), 0 8px 32px rgba(0,0,0,0.4)"
         }}
       >
         {node.insight}

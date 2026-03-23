@@ -28,6 +28,10 @@ interface MapStore {
   // Panel open
   isPanelOpen: boolean;
   setPanelOpen: (open: boolean) => void;
+
+  // Action nodes: id of the L1 project node currently showing GitHub/Demo nodes
+  actionNodeParentId: string | null;
+  setActionNodeParentId: (id: string | null) => void;
 }
 
 const DEFAULT_VIEWPORT: ViewportState = { x: 0, y: 0, scale: 0.75 };
@@ -49,4 +53,8 @@ export const useMapStore = create<MapStore>((set) => ({
 
   isPanelOpen: false,
   setPanelOpen: (open) => set({ isPanelOpen: open }),
+
+  actionNodeParentId: null,
+  setActionNodeParentId: (id) => set({ actionNodeParentId: id }),
 }));
+
